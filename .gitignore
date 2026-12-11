@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+database.db
+.env
+app_sqlite_backup.py
+init_db.py
+add_indexes.py

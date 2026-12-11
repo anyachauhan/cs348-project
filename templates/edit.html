@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Study Session</title>
+</head>
+
+<body>
+
+    <h1>Edit Study Session</h1>
+
+    <form method="POST">
+
+        <label>Subject:</label>
+
+        <select name="subject_id" required>
+
+            {% for subject in subjects %}
+
+                <option
+                    value="{{ subject['subject_id'] }}"
+
+                    {% if subject['subject_id'] == session['subject_id'] %}
+                        selected
+                    {% endif %}
+                >
+
+                    {{ subject['name'] }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Date:</label>
+
+        <input
+            type="date"
+            name="study_date"
+            value="{{ session['study_date'] }}"
+            required
+        >
+
+        <br><br>
+
+        <label>Duration (minutes):</label>
+
+        <input
+            type="number"
+            name="duration"
+            value="{{ session['duration'] }}"
+            required
+        >
+
+        <br><br>
+
+        <label>Productivity Rating (1-5):</label>
+
+        <input
+            type="number"
+            name="productivity_rating"
+            min="1"
+            max="5"
+            value="{{ session['productivity_rating'] }}"
+            required
+        >
+
+        <br><br>
+
+        <label>Notes:</label>
+
+        <input
+            type="text"
+            name="notes"
+            value="{{ session['notes'] }}"
+        >
+
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <br>
+
+    <a href="/">Cancel</a>
+
+</body>
+</html>

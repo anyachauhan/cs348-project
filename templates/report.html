@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Session Report</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 1000px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-top: 35px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-size: 18px;
+            display: inline-block;
+            width: 240px;
+        }
+
+        input,
+        select {
+            font-size: 17px;
+            padding: 8px;
+            width: 300px;
+        }
+
+        button {
+            font-size: 17px;
+            padding: 9px 15px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        .summary {
+            background-color: #f8f8f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .summary p {
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Study Session Report</h1>
+
+    <a class="back-link" href="/">
+        Back to Home
+    </a>
+
+    <form method="GET" action="/report">
+
+        <p>
+            <label>Subject:</label>
+
+            <select name="subject_id">
+
+                <option value="">
+                    All Subjects
+                </option>
+
+                {% for subject in subjects %}
+
+                    <option
+                        value="{{ subject['subject_id'] }}"
+
+                        {% if selected_subject == subject['subject_id']|string %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ subject['name'] }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+        </p>
+
+        <p>
+            <label>Start Date:</label>
+
+            <input
+                type="date"
+                name="start_date"
+                value="{{ start_date }}"
+            >
+        </p>
+
+        <p>
+            <label>End Date:</label>
+
+            <input
+                type="date"
+                name="end_date"
+                value="{{ end_date }}"
+            >
+        </p>
+
+        <p>
+            <label>Minimum Duration (minutes):</label>
+
+            <input
+                type="number"
+                name="min_duration"
+                min="1"
+                value="{{ min_duration }}"
+            >
+        </p>
+
+        <button type="submit">
+            Generate Report
+        </button>
+
+    </form>
+
+
+    <h2>Results</h2>
+
+    <table>
+
+        <tr>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Duration</th>
+            <th>Rating</th>
+            <th>Notes</th>
+        </tr>
+
+        {% for session in sessions %}
+
+        <tr>
+            <td>{{ session['subject_name'] }}</td>
+            <td>{{ session['study_date'] }}</td>
+            <td>{{ session['duration'] }}</td>
+            <td>{{ session['productivity_rating'] }}</td>
+            <td>{{ session['notes'] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    <h2>Summary</h2>
+
+    <div class="summary">
+
+        <p>
+            <strong>Total Sessions:</strong>
+            {{ total_sessions }}
+        </p>
+
+        <p>
+            <strong>Total Study Time:</strong>
+            {{ total_duration }} minutes
+        </p>
+
+        <p>
+            <strong>Average Productivity Rating:</strong>
+
+            {% if average_rating is not none %}
+
+                {{ "%.2f"|format(average_rating) }}
+
+            {% else %}
+
+                N/A
+
+            {% endif %}
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
